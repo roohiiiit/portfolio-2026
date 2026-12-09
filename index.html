@@ -55,6 +55,10 @@
       height: 100%;
     }
 
+    html.skip-loader .loader {
+      display: none !important;
+    }
+
     /* ── Opening Signature Loader (Preserved) ──────────────────────────── */
     .loader {
       position: fixed;
@@ -615,6 +619,27 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: clamp(28px, 4vh, 48px);
+    }
+
+    .about-page-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.75rem, 0.9vw, 0.85rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .about-page-link:hover {
+      border-bottom-color: var(--accent);
+      transform: translateX(3px);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1205,9 +1230,68 @@
         transition: none !important;
       }
     }
+
+    /* ── About Page Liquid Curtain Transition ──────────────────────────── */
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      place-items: center;
+      background: var(--accent);
+      color: var(--bg);
+      pointer-events: none;
+      will-change: transform, border-radius;
+    }
+
+    .page-curtain__word {
+      font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .page-curtain__word em {
+      font-style: normal;
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
+  <!-- Page Transition Curtain -->
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="page-curtain__word" id="page-curtain-word">About<em>.</em></span>
+  </div>
+  <script>
+    (() => {
+      try {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const enterWord = sessionStorage.getItem('rfernz:home-enter');
+        if (enterWord) {
+          sessionStorage.removeItem('rfernz:home-enter');
+          if (!reduced) {
+            window.__rfernzHomeEnter = enterWord;
+            const curtain = document.getElementById('page-curtain');
+            const wordEl = document.getElementById('page-curtain-word');
+            if (wordEl) {
+              wordEl.innerHTML = `${enterWord}<em>.</em>`;
+              wordEl.style.opacity = '1';
+              wordEl.style.transform = 'translateY(0)';
+            }
+            if (curtain) {
+              curtain.style.display = 'grid';
+              curtain.style.transform = 'translate3d(0, 0, 0)';
+            }
+            document.documentElement.classList.add('skip-loader');
+          }
+        }
+      } catch {}
+    })();
+  </script>
+
   <!-- Opening Signature Loader -->
   <div class="loader" id="loader" aria-label="Loading RFernz — tap to replay">
     <div class="loader__sig" id="loader-sig">
@@ -1293,7 +1377,7 @@
           <span class="nav-label-wrap"><span class="nav-label">Works</span></span>
         </a>
 
-        <a class="nav-btn" href="#about" aria-label="About">
+        <a class="nav-btn" href="about.html" aria-label="About">
           <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
             <rect x="2" y="2" width="12" height="12" />
             <rect x="6" y="4.5" width="4" height="4" />
@@ -1359,6 +1443,7 @@
               <span class="title-joke-pill">yes, the cat survived. my sleep schedule didn’t.</span>
             </span>
           </div>
+          <a class="about-page-link" href="about.html">Full Story →</a>
         </div>
 
         <div class="about-story">
@@ -1579,6 +1664,7 @@
 
       <div class="cta-footer-row">
         <nav class="cta-nav-links" aria-label="Elsewhere">
+          <a class="cta-text-link" href="about.html" data-cursor-label="→ About">About</a>
           <a class="cta-text-link" href="https://github.com/roohiiiit" target="_blank" rel="noopener" data-cursor-label="↗ GitHub">GitHub</a>
           <a class="cta-text-link" href="https://www.linkedin.com/in/rohitfernantez" target="_blank" rel="noopener" data-cursor-label="↗ LinkedIn">LinkedIn</a>
           <a class="cta-text-link" href="https://mail.google.com/mail/?view=cm&to=profrohitferns@gmail.com" target="_blank" rel="noopener" data-cursor-label="↗ Gmail">Contact Me</a>
@@ -1760,6 +1846,7 @@
           portraitImg.style.filter = '';
         }
         if (portraitBlurNode) portraitBlurNode.setAttribute('stdDeviation', '0 0');
+        html.classList.remove('skip-loader');
         html.classList.add('is-loading');
 
         loader.style.display = 'grid';
@@ -1847,7 +1934,56 @@
 
       loader.addEventListener('click', playIntro);
       replayBtn.addEventListener('click', playIntro);
-      playIntro();
+
+      // Clicking the RFernz signature reloads the page for the full intro
+      const navLogoLink = document.querySelector('.nav-logo');
+      if (navLogoLink) {
+        navLogoLink.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          window.location.href = 'index.html';
+        });
+      }
+
+      if (window.__rfernzHomeEnter) {
+        const enterCurtain = document.getElementById('page-curtain');
+        const enterCurtainWord = document.getElementById('page-curtain-word');
+        revealHeroImmediate();
+        emitDone();
+
+        if (window.location.hash) {
+          const targetEl = document.querySelector(window.location.hash);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'auto' });
+        }
+
+        if (enterCurtain) {
+          requestAnimationFrame(() => {
+            if (enterCurtainWord) {
+              gsap.to(enterCurtainWord, {
+                opacity: 0,
+                y: -18,
+                duration: 0.32,
+                ease: 'power2.in'
+              });
+            }
+            gsap.to(enterCurtain, {
+              yPercent: -108,
+              borderBottomLeftRadius: '50% 18vh',
+              borderBottomRightRadius: '50% 18vh',
+              duration: 0.72,
+              ease: 'expo.inOut',
+              onComplete: () => {
+                enterCurtain.style.display = 'none';
+                enterCurtain.style.transform = '';
+                enterCurtain.style.borderBottomLeftRadius = '';
+                enterCurtain.style.borderBottomRightRadius = '';
+              }
+            });
+          });
+        }
+      } else {
+        playIntro();
+      }
 
       // ── Hero Cursor Effects: Horizontal Side-Blur + Magnetic Text ──────
       if (!reducedMotion && canHover && motionBlurDefs && portraitBlurNode && portraitImg) {
@@ -2332,6 +2468,77 @@
       }
       updateFooterClock();
       setInterval(updateFooterClock, 30000);
+
+      // ── Curved Liquid Curtain Transition to About Page ──────────────────
+      const pageCurtain = document.getElementById('page-curtain');
+      const pageCurtainWord = document.getElementById('page-curtain-word');
+      let isNavigatingAbout = false;
+
+      function resetPageCurtain() {
+        isNavigatingAbout = false;
+        if (pageCurtain) {
+          pageCurtain.style.display = 'none';
+          pageCurtain.style.pointerEvents = 'none';
+        }
+      }
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) resetPageCurtain();
+      });
+
+      if (pageCurtain && !reducedMotion && typeof gsap !== 'undefined') {
+        document.querySelectorAll('a[href="about.html"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            if (isNavigatingAbout) return;
+            isNavigatingAbout = true;
+
+            const targetHref = link.getAttribute('href') || 'about.html';
+            try { sessionStorage.setItem('rfernz:about-enter', '1'); } catch {}
+
+            if (pageCurtainWord) {
+              pageCurtainWord.innerHTML = 'About<em>.</em>';
+            }
+
+            pageCurtain.style.display = 'grid';
+            pageCurtain.style.pointerEvents = 'auto';
+            gsap.set(pageCurtain, {
+              yPercent: 105,
+              borderTopLeftRadius: '50% 18vh',
+              borderTopRightRadius: '50% 18vh',
+              borderBottomLeftRadius: '0% 0vh',
+              borderBottomRightRadius: '0% 0vh'
+            });
+            if (pageCurtainWord) {
+              gsap.set(pageCurtainWord, { opacity: 0, y: 16 });
+            }
+
+            const navTl = gsap.timeline({
+              onComplete: () => {
+                window.location.href = targetHref;
+              }
+            });
+
+            navTl.to(pageCurtain, {
+              yPercent: 0,
+              borderTopLeftRadius: '0% 0vh',
+              borderTopRightRadius: '0% 0vh',
+              duration: 0.54,
+              ease: 'expo.inOut'
+            });
+
+            if (pageCurtainWord) {
+              navTl.to(pageCurtainWord, {
+                opacity: 1,
+                y: 0,
+                duration: 0.28,
+                ease: 'power3.out'
+              }, 0.24);
+            }
+          });
+        });
+      }
     })();
   </script>
 </body>

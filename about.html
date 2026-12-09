@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — Rohit Fenantez (RFernz)</title>
+  <meta name="description" content="The story of Rohit Fenantez — life, curiosity, and what inspires me to build.">
+  <meta name="theme-color" content="#F7F1E5">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600&family=Funnel+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F1E5;
+      --ink: #181211;
+      --ghost: #EAE0D5;
+      --muted: #72655F;
+      --chip-border: #D9C9BC;
+      --rule: #DFD3C8;
+      --pastel-red: #B8332A;
+      --accent: #B8332A;
+      --margin-x: clamp(24px, 4.444vw, 64px);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── Top Navbar (Matches Home) ─────────────────────────────────────── */
+    .main-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 30;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .main-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px var(--margin-x);
+      pointer-events: auto;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-logo:hover {
+      opacity: 0.6;
+    }
+
+    .nav-logo svg {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+      border: 1px solid rgba(10, 10, 10, 0.16);
+      background: rgba(247, 241, 229, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 8px;
+      background: rgba(239, 238, 235, 0.55);
+      border: 1px solid rgba(10, 10, 10, 0.28);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition:
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        padding 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-btn.is-current {
+      border-color: var(--accent);
+      color: var(--accent);
+      padding: 0 12px;
+    }
+
+    .nav-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .nav-label-wrap {
+      display: grid;
+      grid-template-columns: 0fr;
+      margin-left: 0;
+      transition:
+        grid-template-columns 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-btn.is-current .nav-label-wrap {
+      grid-template-columns: 1fr;
+      margin-left: 8px;
+    }
+
+    .nav-label {
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .nav-btn.is-current .nav-label {
+      opacity: 1;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus-visible {
+      border-color: var(--ink);
+      background: rgba(239, 238, 235, 0.92);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .nav-btn:hover .nav-label-wrap,
+    .nav-btn:focus-visible .nav-label-wrap {
+      grid-template-columns: 1fr;
+      margin-left: 8px;
+    }
+
+    .nav-btn:hover .nav-label,
+    .nav-btn:focus-visible .nav-label {
+      opacity: 1;
+    }
+
+    /* ── Handwritten Whisper Jokes (Matches Home) ──────────────────────── */
+    .title-joke {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      opacity: 0;
+      transform: translate(-12px, 6px) scale(0.84) rotate(-4deg);
+      transform-origin: left center;
+      transition:
+        opacity 0.45s ease 0.16s,
+        transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) 0.16s;
+      pointer-events: none;
+    }
+
+    .is-reached .title-joke {
+      opacity: 1;
+      transform: translate(0, -1px) scale(1) rotate(-1.5deg);
+    }
+
+    .title-joke-arrow {
+      width: 34px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .title-joke-arrow-down {
+      width: 24px;
+      height: 24px;
+      transform: translateY(5px);
+    }
+
+    .title-joke-pill {
+      font-family: "Caveat", cursive;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ── About Hero: Main Photo + Inspiring Story ──────────────────────── */
+    .about-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      padding: clamp(78px, 10vh, 100px) var(--margin-x) clamp(24px, 4vh, 44px);
+    }
+
+    .about-hero-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 4.2vw, 64px);
+      align-items: center;
+    }
+
+    .portrait-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .photo-deck {
+      position: relative;
+      width: 100%;
+      max-width: clamp(275px, 46vh, 395px);
+      padding-right: clamp(24px, 3.2vw, 42px);
+      padding-bottom: clamp(14px, 2vw, 24px);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .about-hero.is-reached .photo-deck {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-deck-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--ink);
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.1vw, 14px) clamp(14px, 1.6vw, 20px);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 12px 26px rgba(24, 18, 17, 0.16);
+      transform-origin: center bottom;
+      cursor: grab;
+      touch-action: none;
+      transition:
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.32s ease;
+      will-change: transform;
+    }
+
+    .deck-card.is-dragging {
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: grabbing;
+      box-shadow: 0 26px 48px rgba(24, 18, 17, 0.28);
+      border-color: var(--accent);
+    }
+
+    .deck-card.is-flying {
+      transition: none !important;
+      pointer-events: none;
+      box-shadow: 0 24px 44px rgba(24, 18, 17, 0.26);
+    }
+
+    .deck-card[data-pos="0"]:hover:not(.is-dragging) {
+      transform: translate3d(0, -6px, 0) rotate(-0.8deg) scale(1.015);
+      box-shadow: 0 20px 38px rgba(24, 18, 17, 0.22);
+    }
+
+    .deck-card[data-pos="0"] {
+      z-index: 3;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+
+    .deck-card[data-pos="1"] {
+      z-index: 2;
+      transform: translate3d(18px, 8px, 0) rotate(3.2deg) scale(0.96);
+    }
+
+    .deck-card[data-pos="2"] {
+      z-index: 1;
+      transform: translate3d(34px, 16px, 0) rotate(6.4deg) scale(0.92);
+    }
+
+    .deck-card[data-pos="1"]:hover {
+      border-color: var(--accent);
+      transform: translate3d(26px, 2px, 0) rotate(4.2deg) scale(0.965);
+    }
+
+    .deck-card[data-pos="2"]:hover {
+      border-color: var(--accent);
+      transform: translate3d(42px, 10px, 0) rotate(7.4deg) scale(0.925);
+    }
+
+    .deck-card-img {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .deck-card-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ghost);
+    }
+
+    .deck-card-hint {
+      color: var(--accent);
+    }
+
+    .portrait-note {
+      width: 100%;
+      max-width: clamp(275px, 46vh, 395px);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      min-height: 34px;
+      text-align: right;
+    }
+
+    .portrait-note .title-joke {
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .portrait-note .title-joke-pill {
+      font-size: clamp(1.05rem, 1.3vw, 1.28rem);
+      white-space: normal;
+      max-width: 28ch;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .portrait-note.is-swapping .title-joke-pill {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .story-column {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.5vh, 18px);
+    }
+
+    .about-display-title {
+      font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, min(3.3vw, 4.6vh), 3.05rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .about-display-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .story-lead {
+      font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(1rem, min(1.28vw, 2vh), 1.24rem);
+      font-weight: 500;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .story-body {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(9px, 1.25vh, 14px);
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(0.875rem, min(0.96vw, 1.68vh), 0.98rem);
+      line-height: 1.56;
+      color: var(--ink);
+      max-width: 60ch;
+    }
+
+    .story-quote {
+      padding: 2px 0;
+      margin: 2px 0;
+      font-family: "Funnel Display", "Archivo", sans-serif;
+      font-size: clamp(0.96rem, min(1.18vw, 1.85vh), 1.15rem);
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--accent);
+    }
+
+    /* ── Custom Black Dot + Trail Cursor (Matches Home) ────────────────── */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-tc,
+      html.has-tc body,
+      html.has-tc * {
+        cursor: none !important;
+      }
+    }
+
+    .tc {
+      --tc-ball: var(--ink);
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2147483000;
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .tc.is-visible {
+      opacity: 1;
+    }
+
+    .tc-trail,
+    .tc-ball {
+      position: fixed;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    .tc-trail__dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+
+    .tc-trail__dot::before {
+      content: "";
+      display: block;
+      border-radius: 50%;
+      background: var(--tc-ball);
+      transform: translate(-50%, -50%);
+    }
+
+    .tc-trail__dot:nth-child(1)::before { width: 12px;   height: 12px;   opacity: 0.85; }
+    .tc-trail__dot:nth-child(2)::before { width: 10.5px; height: 10.5px; opacity: 0.70; }
+    .tc-trail__dot:nth-child(3)::before { width: 9px;    height: 9px;    opacity: 0.55; }
+    .tc-trail__dot:nth-child(4)::before { width: 7.5px;  height: 7.5px;  opacity: 0.40; }
+    .tc-trail__dot:nth-child(5)::before { width: 6px;    height: 6px;    opacity: 0.28; }
+    .tc-trail__dot:nth-child(6)::before { width: 4.5px;  height: 4.5px;  opacity: 0.16; }
+
+    .tc-ball__in {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tc.is-down .tc-ball__in {
+      transform: scale(0.82, 0.74);
+    }
+
+    .tc-ball__dot {
+      position: relative;
+      top: -7px;
+      left: -7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--tc-ball);
+      box-shadow: 0 0 0 1px rgba(239, 238, 235, 0.16);
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .tc {
+        display: none !important;
+      }
+    }
+
+    /* ── Mobile & Tablet Responsive ────────────────────────────────────── */
+    @media (max-width: 899px) {
+      .about-hero {
+        display: block;
+        min-height: auto;
+        padding: 96px var(--margin-x) 48px;
+      }
+
+      .about-hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-deck,
+      .portrait-note {
+        max-width: 380px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .title-joke-pill {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title-joke,
+      .photo-deck {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .page-curtain {
+        display: none !important;
+      }
+    }
+
+    /* ── Entry Liquid Curtain Reveal ───────────────────────────────────── */
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      place-items: center;
+      background: var(--accent);
+      color: var(--bg);
+      pointer-events: none;
+      will-change: transform, border-radius;
+      transform: translate3d(0, 0, 0);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .page-curtain.is-entering {
+      display: grid;
+    }
+
+    .page-curtain.is-leaving {
+      transition:
+        transform 0.72s cubic-bezier(0.77, 0, 0.175, 1),
+        border-bottom-left-radius 0.72s cubic-bezier(0.77, 0, 0.175, 1),
+        border-bottom-right-radius 0.72s cubic-bezier(0.77, 0, 0.175, 1);
+      transform: translate3d(0, -108%, 0);
+      border-bottom-left-radius: 50% 18vh;
+      border-bottom-right-radius: 50% 18vh;
+    }
+
+    .page-curtain__word {
+      font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      transition: opacity 0.32s ease, transform 0.38s ease;
+    }
+
+    .page-curtain.is-leaving .page-curtain__word {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+
+    .page-curtain.is-exiting {
+      display: grid;
+      transform: translate3d(0, 108%, 0);
+      border-top-left-radius: 50% 18vh;
+      border-top-right-radius: 50% 18vh;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .page-curtain.is-exiting .page-curtain__word {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.28s ease 0.18s, transform 0.32s ease 0.18s;
+    }
+
+    .page-curtain.is-exiting.is-covering {
+      transition:
+        transform 0.54s cubic-bezier(0.77, 0, 0.175, 1),
+        border-top-left-radius 0.54s cubic-bezier(0.77, 0, 0.175, 1),
+        border-top-right-radius 0.54s cubic-bezier(0.77, 0, 0.175, 1);
+      transform: translate3d(0, 0, 0);
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .page-curtain.is-exiting.is-covering .page-curtain__word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page-curtain__word em {
+      font-style: normal;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <!-- Entry / Exit Liquid Curtain -->
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <span class="page-curtain__word" id="page-curtain-word">About<em>.</em></span>
+  </div>
+  <script>
+    (() => {
+      try {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && sessionStorage.getItem('rfernz:about-enter') === '1') {
+          sessionStorage.removeItem('rfernz:about-enter');
+          const curtain = document.getElementById('page-curtain');
+          if (curtain) {
+            curtain.classList.add('is-entering');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                curtain.classList.add('is-leaving');
+              });
+            });
+            setTimeout(() => {
+              curtain.classList.remove('is-entering', 'is-leaving');
+            }, 820);
+          }
+        }
+      } catch {}
+    })();
+  </script>
+  <!-- Top Navbar -->
+  <header class="main-header" id="main-header">
+    <div class="main-header-inner">
+      <a class="nav-logo" href="index.html" aria-label="Rohit Fernz — Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 328" aria-hidden="true">
+          <g transform="translate(0.000000,328.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
+            <path d="M3010 3029 c-263 -28 -973 -206 -1404 -350 -538 -181 -1066 -451 -1289 -659 -66 -61 -77 -77 -77 -105 0 -39 21 -59 54 -51 35 9 127 89 113 98 -14 9 5 26 108 97 214 145 552 322 828 432 432 172 1351 417 1700 453 31 4 57 3 57 -1 0 -5 -37 -31 -82 -58 -139 -84 -1120 -745 -1259 -847 l-76 -57 -8 262 c-4 144 -12 273 -17 287 -12 31 -25 40 -60 40 -54 0 -57 -16 -59 -340 -1 -162 -4 -312 -6 -332 -5 -33 -18 -48 -137 -146 -207 -172 -345 -271 -431 -311 -44 -21 -99 -50 -122 -64 -24 -15 -49 -27 -56 -27 -23 0 -47 -35 -47 -67 0 -47 30 -67 89 -60 57 7 115 33 237 108 l88 54 115 0 c93 0 130 -5 186 -22 39 -13 76 -27 83 -31 10 -7 15 -112 23 -483 6 -261 13 -494 15 -518 10 -83 91 -121 133 -63 19 28 19 33 6 502 -8 261 -13 476 -11 478 2 1 23 -12 47 -30 62 -47 113 -129 199 -318 169 -374 280 -534 398 -576 56 -20 139 -17 186 6 43 20 166 139 131 125 -107 -40 -160 -44 -237 -15 -105 39 -165 124 -345 488 -111 226 -132 261 -188 320 -35 37 -93 85 -129 106 -48 28 -66 45 -70 64 -3 15 -8 110 -12 212 l-6 185 148 111 c82 61 230 166 329 234 99 68 288 200 420 294 254 181 527 367 531 363 1 -1 -6 -29 -17 -61 -13 -38 -33 -168 -54 -360 -19 -166 -41 -350 -49 -411 -41 -305 -47 -884 -11 -1161 l19 -142 -33 -88 c-18 -49 -44 -106 -58 -127 -26 -42 -24 -72 7 -82 31 -10 58 12 89 72 28 56 28 57 41 32 25 -49 72 -89 105 -89 31 0 95 47 95 70 0 13 105 183 134 217 l23 26 7 -54 c20 -157 70 -259 125 -259 43 1 70 31 130 146 31 60 60 109 65 109 5 0 22 -31 37 -68 33 -82 51 -103 93 -113 72 -17 102 -1 181 97 l56 69 48 -34 c38 -25 70 -37 139 -50 112 -20 110 -20 157 5 31 15 51 19 87 14 28 -3 63 0 90 9 23 7 66 19 93 26 39 9 195 84 195 93 0 6 -279 -1 -300 -7 -14 -4 -47 -2 -74 4 -43 9 -54 8 -103 -15 -47 -21 -61 -24 -92 -15 -20 5 -48 10 -62 10 -14 0 -45 15 -69 33 -24 17 -51 38 -62 46 -36 27 -89 -1 -171 -90 l-74 -81 -23 58 c-33 85 -56 120 -90 136 -66 32 -137 -13 -200 -125 -18 -32 -34 -56 -36 -54 -2 2 -11 53 -19 113 -13 92 -20 113 -42 136 -66 69 -150 16 -269 -167 -27 -41 -52 -75 -55 -75 -4 0 -12 35 -19 77 -11 77 -11 80 24 198 122 413 165 677 202 1250 20 313 16 478 -15 556 -40 104 -102 168 -163 169 -22 1 -22 1 6 22 16 12 35 37 43 56 13 32 13 37 -5 61 -30 41 -73 46 -222 30z m234 -408 c19 -65 21 -284 6 -541 -25 -415 -56 -641 -128 -935 l-26 -110 -7 60 c-20 174 -3 634 36 980 13 121 29 272 35 335 12 129 28 256 37 283 5 18 5 18 18 0 7 -10 20 -43 29 -72z m-1702 -1043 c3 -62 4 -114 3 -116 -1 -1 -15 3 -31 9 -16 6 -66 19 -112 28 l-83 17 103 86 c57 48 106 87 109 87 4 1 9 -50 11 -111z"/>
+            <path d="M4980 716 c0 -8 4 -18 10 -21 13 -8 52 14 45 26 -10 15 -55 11 -55 -5z"/>
+          </g>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-btn" href="index.html" aria-label="Home">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+            <path d="M2.5 7.5L8 2.5l5.5 5v6H9.5V9.5h-3v4H2.5v-6z" />
+          </svg>
+          <span class="nav-label-wrap"><span class="nav-label">Home</span></span>
+        </a>
+
+        <a class="nav-btn" href="index.html#works" aria-label="Works">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+            <rect x="2" y="2" width="4.5" height="4.5" />
+            <rect x="9.5" y="2" width="4.5" height="4.5" />
+            <rect x="2" y="9.5" width="4.5" height="4.5" />
+            <rect x="9.5" y="9.5" width="4.5" height="4.5" />
+          </svg>
+          <span class="nav-label-wrap"><span class="nav-label">Works</span></span>
+        </a>
+
+        <a class="nav-btn is-current" href="about.html" aria-current="page" aria-label="About">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" />
+            <rect x="6" y="4.5" width="4" height="4" />
+            <path d="M4.5 14v-2.5h7V14" />
+          </svg>
+          <span class="nav-label-wrap"><span class="nav-label">About</span></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main About Hero: Main Photo + Inspiring Story -->
+  <section class="about-hero is-reached" id="about-hero" aria-label="About Rohit Fenantez">
+    <div class="about-hero-inner">
+      <div class="about-hero-grid">
+        <!-- Interactive Stacked Photo Deck -->
+        <div class="portrait-column">
+          <div class="portrait-note" id="portrait-note">
+            <span class="title-joke" aria-hidden="true">
+              <svg class="title-joke-arrow title-joke-arrow-down" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 5 C15 6, 9 13, 8 24" />
+                <path d="M4 19 L8 25 L13 20" />
+              </svg>
+              <span class="title-joke-pill" id="portrait-joke-text">not my porsche. still posed like i forgot where i parked it.</span>
+            </span>
+          </div>
+
+          <div class="photo-deck" id="photo-deck">
+            <div class="photo-deck-stage" id="photo-deck-stage" role="group" aria-label="Interactive photo stack — click any photo behind to bring it forward">
+              <figure
+                class="deck-card"
+                data-pos="0"
+                data-joke="not my porsche. still posed like i forgot where i parked it."
+                tabindex="0"
+                aria-label="Photo 1 of 3: Smiling in front of a blue Porsche — click to cycle"
+              >
+                <img class="deck-card-img" src="photo-porsche.jpg" alt="Rohit smiling in a brown Deftones t-shirt in front of a blue Porsche" draggable="false" />
+                <figcaption class="deck-card-caption">
+                  <span>01 / 03</span>
+                  <span class="deck-card-hint">click photo behind →</span>
+                </figcaption>
+              </figure>
+
+              <figure
+                class="deck-card"
+                data-pos="1"
+                data-joke="staring out the window like it’s a music video. it wasn’t."
+                tabindex="0"
+                aria-label="Photo 2 of 3: Monochrome profile with headphones — click to bring forward"
+              >
+                <img class="deck-card-img" src="photo-school-bw.jpg" alt="Black and white side profile of Rohit with headphones around his neck" draggable="false" />
+                <figcaption class="deck-card-caption">
+                  <span>02 / 03</span>
+                  <span class="deck-card-hint">click photo behind →</span>
+                </figcaption>
+              </figure>
+
+              <figure
+                class="deck-card"
+                data-pos="2"
+                data-joke="headphones permanently docked. zero plans to take them off."
+                tabindex="0"
+                aria-label="Photo 3 of 3: Portrait with tie and headphones — click to bring forward"
+              >
+                <img class="deck-card-img" src="photo-school-color.jpg" alt="Portrait of Rohit in white shirt, tie, and headphones around his neck" draggable="false" />
+                <figcaption class="deck-card-caption">
+                  <span>03 / 03</span>
+                  <span class="deck-card-hint">click photo behind →</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspiring & Touching Story -->
+        <div class="story-column">
+          <h1 class="about-display-title">
+            I never learned how to just look at cool things without asking <em>how they work.</em>
+          </h1>
+
+          <p class="story-lead">
+            Back then it was remotes, wires, and whatever electronics were lying around the house. Now it is screens, motion, and whatever wild idea refuses to leave my head.
+          </p>
+
+          <div class="story-body">
+            <p>
+              Whenever I saw something impressive online, I couldn’t just admire it and move on. I wanted to figure out how to pull it off myself, even if it meant tearing it apart three different ways first.
+            </p>
+
+            <blockquote class="story-quote">
+              “Just using something was never enough for me. I have to open the hood, break it twice, and stay awake until it clicks.”
+            </blockquote>
+
+            <p>
+              What keeps me hooked isn’t the polished finish, it’s the vibe along the way: late nights, music on loop, and getting completely lost in flow state until stubborn pieces finally fit.
+            </p>
+
+            <p>
+              Outside the screen, I’m just an approachable, endlessly curious person who still gets excited over small details. If you have a wild idea or just want to build something cool together, I’m always down.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Black Dot + Trail Cursor -->
+  <span class="tc" id="tc" aria-hidden="true">
+    <span class="tc-trail">
+      <span class="tc-trail__dot"></span>
+      <span class="tc-trail__dot"></span>
+      <span class="tc-trail__dot"></span>
+      <span class="tc-trail__dot"></span>
+      <span class="tc-trail__dot"></span>
+      <span class="tc-trail__dot"></span>
+    </span>
+    <span class="tc-ball" id="tc-ball">
+      <span class="tc-ball__in">
+        <span class="tc-ball__dot" id="tc-ball-dot"></span>
+      </span>
+    </span>
+  </span>
+
+  <script>
+    (() => {
+      const html = document.documentElement;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // ── Section Reveal Observer ──────────────────────────────────────────
+      const reachTargets = [
+        document.getElementById('about-hero')
+      ].filter(Boolean);
+
+      if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+        reachTargets.forEach((el) => el.classList.add('is-reached'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-reached');
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        reachTargets.forEach((el) => observer.observe(el));
+      }
+
+      // ── Interactive Polaroid Deck (Pick Up, Put Back & Pull to Front) ────
+      const deckCards = Array.from(document.querySelectorAll('.deck-card'));
+      const portraitNote = document.getElementById('portrait-note');
+      const portraitJokeText = document.getElementById('portrait-joke-text');
+
+      if (deckCards.length) {
+        let order = deckCards.slice();
+        let isAnimating = false;
+
+        const baseTransforms = [
+          { x: 0, y: 0, rot: 0, scale: 1, z: 3 },
+          { x: 18, y: 8, rot: 3.2, scale: 0.96, z: 2 },
+          { x: 34, y: 16, rot: 6.4, scale: 0.92, z: 1 }
+        ];
+
+        function updateJoke(animate) {
+          const frontCard = order[0];
+          const nextJoke = frontCard ? frontCard.dataset.joke : '';
+          if (portraitJokeText && nextJoke) {
+            if (animate && portraitNote) {
+              portraitNote.classList.add('is-swapping');
+              setTimeout(() => {
+                portraitJokeText.textContent = nextJoke;
+                portraitNote.classList.remove('is-swapping');
+              }, 140);
+            } else {
+              portraitJokeText.textContent = nextJoke;
+            }
+          }
+        }
+
+        function renderDeck(animateJoke) {
+          order.forEach((card, pos) => {
+            card.dataset.pos = String(pos);
+            card.style.zIndex = '';
+            card.style.transform = '';
+            const hint = card.querySelector('.deck-card-hint');
+            if (hint) {
+              hint.textContent = pos === 0 ? 'pick or drag →' : 'pull to front →';
+            }
+          });
+          updateJoke(animateJoke);
+        }
+
+        function finishDeckMotion(card) {
+          card.classList.remove('is-flying', 'is-dragging');
+          card.style.zIndex = '';
+          card.style.transform = '';
+          isAnimating = false;
+        }
+
+        function leash(val, maxNeg, maxPos) {
+          if (val >= 0) return maxPos * Math.tanh(val / maxPos);
+          return -maxNeg * Math.tanh(-val / maxNeg);
+        }
+
+        // Pick up the front Polaroid, swing it clear nearby, and tuck it behind the stack
+        function tossToBack(card, dragX = -130, dragY = -20) {
+          if (isAnimating) return;
+          if (reducedMotion) {
+            order = order.slice(1).concat(order[0]);
+            renderDeck(true);
+            return;
+          }
+
+          isAnimating = true;
+          const startTransform = card.style.transform || 'translate3d(0px, 0px, 0) rotate(0deg) scale(1)';
+          card.style.transform = '';
+          card.classList.add('is-flying');
+          card.style.zIndex = '10';
+
+          const dirX = Math.abs(dragX) > 20 ? Math.sign(dragX) * Math.min(Math.max(Math.abs(dragX) * 1.15, 130), 155) : -145;
+          const liftY = Math.max(Math.min(dragY - 14, -18), -52);
+          const tilt = (dirX > 0 ? 1 : -1) * 11;
+
+          // Phase 1: Lift & swing just clear of the stack while still on top
+          const outAnim = card.animate(
+            [
+              { transform: startTransform },
+              { transform: `translate3d(${dirX.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) rotate(${tilt}deg) scale(1.03)` }
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+
+          outAnim.onfinish = () => {
+            // Rotate deck so remaining cards step forward, and drop this card behind
+            order = order.slice(1).concat(order[0]);
+            order.forEach((c, pos) => {
+              c.dataset.pos = String(pos);
+              const hint = c.querySelector('.deck-card-hint');
+              if (hint) hint.textContent = pos === 0 ? 'pick or drag →' : 'pull to front →';
+            });
+            updateJoke(true);
+
+            card.style.zIndex = '0';
+            const backPose = baseTransforms[order.length - 1] || baseTransforms[2];
+
+            // Phase 2: Tuck smoothly behind into the last slot
+            const backAnim = card.animate(
+              [
+                { transform: `translate3d(${dirX.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) rotate(${tilt}deg) scale(0.96)` },
+                { transform: `translate3d(${backPose.x}px, ${backPose.y}px, 0) rotate(${backPose.rot}deg) scale(${backPose.scale})` }
+              ],
+              { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+
+            backAnim.onfinish = () => {
+              outAnim.cancel();
+              backAnim.cancel();
+              finishDeckMotion(card);
+            };
+          };
+        }
+
+        // Pull a Polaroid from behind just clear of the nearby edge and place it on top
+        function pullToFront(card, dragX = 0, dragY = 0) {
+          if (isAnimating) return;
+          const idx = order.indexOf(card);
+          if (idx <= 0) return;
+
+          if (reducedMotion) {
+            order = order.slice(idx).concat(order.slice(0, idx));
+            renderDeck(true);
+            return;
+          }
+
+          isAnimating = true;
+          const pose = baseTransforms[idx] || baseTransforms[1];
+          const startTransform = card.style.transform || `translate3d(${pose.x}px, ${pose.y}px, 0) rotate(${pose.rot}deg) scale(${pose.scale})`;
+          card.style.transform = '';
+          card.classList.add('is-flying');
+
+          const pullX = Math.min(Math.max(pose.x + dragX + 36, 124), 156);
+          const pullY = Math.max(Math.min(pose.y + dragY - 12, 36), -48);
+
+          // Phase 1: Slide out from behind into the nearby right area
+          const outAnim = card.animate(
+            [
+              { transform: startTransform },
+              { transform: `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 0) rotate(8deg) scale(1.02)` }
+            ],
+            { duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          );
+
+          outAnim.onfinish = () => {
+            // Reorder deck so clicked card becomes pos=0, and lift it above the stack
+            order = order.slice(idx).concat(order.slice(0, idx));
+            order.forEach((c, pos) => {
+              c.dataset.pos = String(pos);
+              const hint = c.querySelector('.deck-card-hint');
+              if (hint) hint.textContent = pos === 0 ? 'pick or drag →' : 'pull to front →';
+            });
+            updateJoke(true);
+
+            card.style.zIndex = '10';
+
+            // Phase 2: Set the picked Polaroid down gently on the front of the stack
+            const landAnim = card.animate(
+              [
+                { transform: `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 0) rotate(8deg) scale(1.02)` },
+                { transform: 'translate3d(0px, 0px, 0) rotate(0deg) scale(1)' }
+              ],
+              { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+
+            landAnim.onfinish = () => {
+              outAnim.cancel();
+              landAnim.cancel();
+              finishDeckMotion(card);
+            };
+          };
+        }
+
+        deckCards.forEach((card) => {
+          let pointerId = null;
+          let startX = 0;
+          let startY = 0;
+          let dx = 0;
+          let dy = 0;
+          let clampedX = 0;
+          let clampedY = 0;
+          let moved = false;
+
+          card.addEventListener('pointerdown', (e) => {
+            if (isAnimating || e.button > 0) return;
+            pointerId = e.pointerId;
+            startX = e.clientX;
+            startY = e.clientY;
+            dx = 0;
+            dy = 0;
+            clampedX = 0;
+            clampedY = 0;
+            moved = false;
+            try { card.setPointerCapture(pointerId); } catch {}
+          });
+
+          card.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== pointerId || isAnimating) return;
+            dx = e.clientX - startX;
+            dy = e.clientY - startY;
+
+            if (!moved && Math.hypot(dx, dy) > 6) {
+              moved = true;
+              card.classList.add('is-dragging');
+            }
+
+            if (moved) {
+              const pos = Number(card.dataset.pos || 0);
+              const pose = baseTransforms[pos] || baseTransforms[0];
+              if (pos === 0) {
+                // Keep front card tethered to nearby deck area
+                clampedX = leash(dx, 125, 125);
+                clampedY = leash(dy, 58, 58);
+                const rot = Math.max(Math.min(clampedX * 0.06, 10), -10);
+                card.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(1.035)`;
+              } else {
+                // Keep back card tethered nearby — mostly pulling out to the right
+                clampedX = leash(dx, 24, 110);
+                clampedY = leash(dy, 42, 42);
+                const rot = pose.rot + Math.max(Math.min(clampedX * 0.045, 7), -4);
+                card.style.transform = `translate3d(${(pose.x + clampedX).toFixed(1)}px, ${(pose.y + clampedY).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(pose.scale + 0.025).toFixed(3)})`;
+              }
+            }
+          });
+
+          function onPointerEnd(e) {
+            if (e.pointerId !== pointerId) return;
+            pointerId = null;
+            try { card.releasePointerCapture(e.pointerId); } catch {}
+            card.classList.remove('is-dragging');
+
+            if (isAnimating) return;
+
+            const pos = Number(card.dataset.pos || 0);
+            const rawDist = Math.hypot(dx, dy);
+            const clampedDist = Math.hypot(clampedX, clampedY);
+
+            if (!moved || rawDist <= 8) {
+              if (pos === 0) tossToBack(card, -135, -20);
+              else pullToFront(card, 0, 0);
+              return;
+            }
+
+            if (clampedDist >= 38) {
+              if (pos === 0) tossToBack(card, clampedX, clampedY);
+              else pullToFront(card, clampedX, clampedY);
+            } else {
+              card.style.transform = '';
+            }
+          }
+
+          card.addEventListener('pointerup', onPointerEnd);
+          card.addEventListener('pointercancel', onPointerEnd);
+
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              const pos = Number(card.dataset.pos || 0);
+              if (pos === 0) tossToBack(card, -135, -20);
+              else pullToFront(card, 0, 0);
+            }
+          });
+        });
+
+        renderDeck(false);
+      }
+
+      // ── Custom Black Dot + 6-Dot Trail Cursor ────────────────────────────
+      const tc = document.getElementById('tc');
+      const tcBall = document.getElementById('tc-ball');
+      const tcBallDot = document.getElementById('tc-ball-dot');
+      const tcTrailDots = Array.from(document.querySelectorAll('.tc-trail__dot'));
+
+      if (!reducedMotion && canHover && tc && tcBall && tcBallDot && tcTrailDots.length) {
+        html.classList.add('has-tc');
+
+        let targetX = -100;
+        let targetY = -100;
+        let ballX = -100;
+        let ballY = -100;
+        let visible = false;
+        let stretch = 1;
+        let angle = 0;
+
+        const trail = tcTrailDots.map((el) => ({ el, x: -100, y: -100 }));
+
+        window.addEventListener('pointermove', (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!visible) {
+            ballX = targetX;
+            ballY = targetY;
+            trail.forEach((t) => {
+              t.x = targetX;
+              t.y = targetY;
+            });
+            visible = true;
+            tc.classList.add('is-visible');
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+          visible = false;
+          tc.classList.remove('is-visible');
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', () => tc.classList.add('is-down'), { passive: true });
+        window.addEventListener('pointerup', () => tc.classList.remove('is-down'), { passive: true });
+
+        function tickCursor() {
+          if (visible) {
+            const dx = targetX - ballX;
+            const dy = targetY - ballY;
+            ballX += dx * 0.42;
+            ballY += dy * 0.42;
+
+            const speed = Math.hypot(dx, dy);
+            const targetStretch = Math.min(1 + speed * 0.022, 1.55);
+            stretch += (targetStretch - stretch) * 0.25;
+            if (speed > 0.35) {
+              angle = Math.atan2(dy, dx);
+            }
+
+            tcBall.style.transform = `translate3d(${ballX.toFixed(2)}px, ${ballY.toFixed(2)}px, 0)`;
+            if (stretch > 1.01) {
+              const squash = 1 / stretch;
+              tcBallDot.style.transform = `rotate(${angle.toFixed(4)}rad) scale(${stretch.toFixed(3)}, ${squash.toFixed(3)})`;
+            } else {
+              tcBallDot.style.transform = 'scale(1, 1)';
+            }
+
+            let prevX = ballX;
+            let prevY = ballY;
+            for (let i = 0; i < trail.length; i++) {
+              const t = trail[i];
+              const ease = 0.42 - i * 0.042;
+              t.x += (prevX - t.x) * ease;
+              t.y += (prevY - t.y) * ease;
+              t.el.style.transform = `translate3d(${t.x.toFixed(2)}px, ${t.y.toFixed(2)}px, 0)`;
+              prevX = t.x;
+              prevY = t.y;
+            }
+          }
+          requestAnimationFrame(tickCursor);
+        }
+
+        requestAnimationFrame(tickCursor);
+      }
+
+      // ── Red Liquid Curtain Transition Back to Home / Works ──────────────
+      const exitCurtain = document.getElementById('page-curtain');
+      const exitCurtainWord = document.getElementById('page-curtain-word');
+      let isLeavingAbout = false;
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted && exitCurtain) {
+          isLeavingAbout = false;
+          exitCurtain.classList.remove('is-entering', 'is-leaving', 'is-exiting', 'is-covering');
+          exitCurtain.style.pointerEvents = 'none';
+        }
+      });
+
+      if (exitCurtain && !reducedMotion) {
+        document.querySelectorAll('.main-nav a[href^="index.html"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            if (isLeavingAbout) return;
+            isLeavingAbout = true;
+
+            const href = link.getAttribute('href') || 'index.html';
+            const label = href.includes('#works') ? 'Works' : 'Home';
+            try { sessionStorage.setItem('rfernz:home-enter', label); } catch {}
+
+            if (exitCurtainWord) {
+              exitCurtainWord.innerHTML = `${label}<em>.</em>`;
+            }
+
+            exitCurtain.classList.remove('is-entering', 'is-leaving');
+            exitCurtain.style.pointerEvents = 'auto';
+            exitCurtain.classList.add('is-exiting');
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                exitCurtain.classList.add('is-covering');
+              });
+            });
+
+            setTimeout(() => {
+              window.location.href = href;
+            }, 560);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
