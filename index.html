@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RFernz</title>
   <meta name="description" content="Rohit Fenantez — Creative Developer.">
-  <meta name="theme-color" content="#F7F1E5">
+  <meta name="theme-color" content="#F7F1E5" id="theme-color-meta">
+  <script>
+    (() => {
+      try {
+        if (localStorage.getItem('rfernz:theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          const m = document.getElementById('theme-color-meta');
+          if (m) m.setAttribute('content', '#181211');
+        }
+      } catch {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600&family=Funnel+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600&family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #F7F1E5;
@@ -21,9 +32,80 @@
       --rule: #DFD3C8;
       --pastel-red: #B8332A;
       --accent: #B8332A;
+      --nav-shell-bg: rgba(247, 241, 229, 0.62);
+      --nav-shell-border: rgba(24, 18, 17, 0.16);
+      --nav-btn-bg: rgba(247, 241, 229, 0.48);
+      --nav-btn-bg-hover: rgba(247, 241, 229, 0.92);
+      --nav-btn-border: rgba(24, 18, 17, 0.28);
+      --hero-top-scrim: rgba(247, 241, 229, 0);
+      --hero-bot-mid: rgba(247, 241, 229, 0.55);
+      --lead-dim: rgba(24, 18, 17, 0.2);
+      --card-surface: rgba(234, 224, 213, 0.24);
+      --photo-bg: #d8d6d0;
+      --photo-shadow: rgba(10, 10, 10, 0.28);
+      --cta-rule: rgba(24, 18, 17, 0.16);
+      --cta-muted: #5F534D;
+      --cta-accent: #B8332A;
       --sig-height: 82px;
       --mask-stroke: 18;
       --margin-x: clamp(24px, 4.444vw, 64px);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #181211;
+      --ink: #F7F1E5;
+      --ghost: #2B211F;
+      --muted: #A99990;
+      --chip-border: #3B2D2A;
+      --rule: #2F2422;
+      --pastel-red: #B8332A;
+      --accent: #DF5D53;
+      --nav-shell-bg: rgba(24, 18, 17, 0.58);
+      --nav-shell-border: rgba(247, 241, 229, 0.14);
+      --nav-btn-bg: rgba(247, 241, 229, 0.06);
+      --nav-btn-bg-hover: rgba(247, 241, 229, 0.16);
+      --nav-btn-border: rgba(247, 241, 229, 0.22);
+      --hero-top-scrim: rgba(24, 18, 17, 0.56);
+      --hero-bot-mid: rgba(24, 18, 17, 0.62);
+      --lead-dim: rgba(247, 241, 229, 0.22);
+      --card-surface: rgba(247, 241, 229, 0.04);
+      --photo-bg: #2B211F;
+      --photo-shadow: rgba(0, 0, 0, 0.48);
+      --cta-rule: rgba(247, 241, 229, 0.22);
+      --cta-muted: #BEB1A8;
+      --cta-accent: #EB6B61;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    html.is-theme-switching body,
+    html.is-theme-switching .hero,
+    html.is-theme-switching .about-section,
+    html.is-theme-switching .works-section,
+    html.is-theme-switching .skills-section,
+    html.is-theme-switching .skill-box,
+    html.is-theme-switching .work-row,
+    html.is-theme-switching .main-nav,
+    html.is-theme-switching .nav-btn,
+    html.is-theme-switching .nav-logo,
+    html.is-theme-switching .section-heading,
+    html.is-theme-switching .works-heading,
+    html.is-theme-switching .cta-section,
+    html.is-theme-switching .cta-footer-row,
+    html.is-theme-switching .cta-text-link,
+    html.is-theme-switching .cta-giant-mark {
+      transition:
+        background-color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     * {
@@ -157,9 +239,9 @@
       align-items: center;
       gap: 8px;
       padding: 4px;
-      border: 1px solid rgba(10, 10, 10, 0.16);
-      background: rgba(239, 238, 235, 0.25);
-      backdrop-filter: blur(8px);
+      border: 1px solid var(--nav-shell-border);
+      background: var(--nav-shell-bg);
+      backdrop-filter: blur(10px);
     }
 
     .nav-btn {
@@ -168,8 +250,8 @@
       justify-content: center;
       height: 32px;
       padding: 0 8px;
-      background: rgba(239, 238, 235, 0.45);
-      border: 1px solid rgba(10, 10, 10, 0.28);
+      background: var(--nav-btn-bg);
+      border: 1px solid var(--nav-btn-border);
       border-radius: 0;
       color: var(--ink);
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -212,9 +294,45 @@
     .nav-btn:hover,
     .nav-btn:focus-visible {
       border-color: var(--ink);
-      background: rgba(239, 238, 235, 0.9);
+      background: var(--nav-btn-bg-hover);
       padding: 0 12px;
       outline: none;
+    }
+
+    .theme-icon-stack {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .theme-icon {
+      grid-area: 1 / 1;
+      transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-icon--sun {
+      opacity: 0;
+      transform: rotate(75deg) scale(0.55);
+    }
+
+    .theme-icon--moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="dark"] .theme-icon--sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="dark"] .theme-icon--moon {
+      opacity: 0;
+      transform: rotate(-75deg) scale(0.55);
     }
 
     .nav-btn:hover .nav-label-wrap,
@@ -269,8 +387,10 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(247, 241, 229, 0) 64%,
-        rgba(247, 241, 229, 0.55) 84%,
+        var(--hero-top-scrim) 0%,
+        rgba(24, 18, 17, 0) 24%,
+        rgba(24, 18, 17, 0) 64%,
+        var(--hero-bot-mid) 84%,
         var(--bg) 96%
       );
       pointer-events: none;
@@ -301,7 +421,7 @@
       font-size: clamp(2.1rem, 13.4vw, 13.4rem);
       line-height: 0.88;
       letter-spacing: -0.035em;
-      color: var(--bg);
+      color: #F7F1E5;
       display: flex;
       justify-content: center;
       gap: 0.22em;
@@ -362,7 +482,9 @@
       .hero-portrait-wrap::after {
         background: linear-gradient(
           180deg,
-          rgba(239, 238, 235, 0) 65%,
+          var(--hero-top-scrim) 0%,
+          rgba(24, 18, 17, 0) 25%,
+          rgba(24, 18, 17, 0) 65%,
           var(--bg) 100%
         );
       }
@@ -451,8 +573,8 @@
     .about-photo {
       display: block;
       overflow: hidden;
-      box-shadow: 0 18px 40px -12px rgba(10, 10, 10, 0.28);
-      background: #d8d6d0;
+      box-shadow: 0 18px 40px -12px var(--photo-shadow);
+      background: var(--photo-bg);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
     }
 
@@ -510,7 +632,7 @@
       font-size: clamp(1.25rem, 2.2vw, 2.05rem);
       line-height: 1.26;
       letter-spacing: -0.015em;
-      color: rgba(10, 10, 10, 0.2);
+      color: var(--lead-dim);
     }
 
     .about-lead [data-word] {
@@ -519,13 +641,13 @@
     }
 
     .about-lead [data-char] {
-      color: rgba(10, 10, 10, 0.2);
+      color: var(--lead-dim);
       transition: color 0.2s linear;
     }
 
     @keyframes char-wave {
       0% {
-        color: rgba(24, 18, 17, 0.2);
+        color: var(--lead-dim);
       }
       30% {
         color: var(--accent);
@@ -717,6 +839,19 @@
       opacity: 1;
     }
 
+    .tc.is-on-dark {
+      --tc-ball: #F7F1E5;
+    }
+
+    html[data-theme="dark"] .tc.is-on-dark {
+      --tc-ball: #181211;
+    }
+
+    html[data-theme="dark"] .tc.is-on-dark .tc-live {
+      background: #181211;
+      color: #F7F1E5;
+    }
+
     .tc-live {
       position: fixed;
       top: 0;
@@ -725,8 +860,8 @@
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
-      background: var(--bg);
-      color: var(--ink);
+      background: #F7F1E5;
+      color: #181211;
       border-radius: 4px;
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 600;
@@ -924,7 +1059,7 @@
 
     .work-row:hover .work-title,
     .work-row:focus-visible .work-title {
-      color: var(--bg);
+      color: #F7F1E5;
     }
 
     .work-desc-wrap {
@@ -961,7 +1096,7 @@
 
     .work-row:hover .work-ext-icon,
     .work-row:focus-visible .work-ext-icon {
-      color: var(--bg);
+      color: #F7F1E5;
       transform: translate(2px, -2px);
     }
 
@@ -984,22 +1119,19 @@
       }
     }
 
-    /* ── Minimalist Scroll-Driven Skills Stack ─────────────────────────── */
+    /* ── Minimalist Bento Grid of Skill Boxes with Logos ───────────────── */
+    .hero,
+    .about-section,
+    .works-section,
+    .skills-section {
+      z-index: 2;
+    }
+
     .skills-section {
       position: relative;
       width: 100%;
-      min-height: 220dvh;
       background: var(--bg);
-    }
-
-    .skills-sticky {
-      position: sticky;
-      top: 0;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 88px 0 64px;
+      padding: clamp(72px, 10vh, 128px) 0 clamp(88px, 12vh, 136px);
     }
 
     .skills-inner {
@@ -1025,82 +1157,131 @@
       color: var(--muted);
     }
 
-    .skills-stack {
-      margin-top: clamp(24px, 4vh, 44px);
+    .skills-grid {
+      margin-top: clamp(28px, 4vh, 44px);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(12px, 1.35vw, 20px);
+    }
+
+    .skill-box {
+      grid-column: span 3;
+      position: relative;
       display: flex;
       flex-direction: column;
-    }
-
-    .skill-line {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: clamp(10px, 1.4vh, 16px) 0;
-      color: rgba(24, 18, 17, 0.18);
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 1.5vw, 18px);
+      text-align: center;
+      min-height: clamp(160px, 14.5vw, 204px);
+      padding: clamp(24px, 2.4vw, 32px);
+      background: var(--card-surface);
+      border: 1.5px solid var(--rule);
+      border-radius: 8px;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(18px);
       transition:
-        color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, color;
+        opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        background-color 0.32s ease,
+        border-color 0.32s ease,
+        color 0.32s ease,
+        box-shadow 0.36s ease;
     }
 
-    .skill-line-left {
-      display: flex;
-      align-items: baseline;
-      gap: clamp(16px, 2.5vw, 36px);
+    .skill-box:nth-child(n + 5) {
+      grid-column: span 4;
     }
 
-    .skill-line-num {
-      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
-      letter-spacing: 0.08em;
-      width: 24px;
+    .skills-section.is-revealed .skill-box {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .skill-line-name {
+    .skills-section.is-settled .skill-box {
+      transition-delay: 0ms;
+    }
+
+    .skill-box:hover {
+      background: var(--pastel-red);
+      border-color: var(--pastel-red);
+      color: #F7F1E5;
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -16px rgba(184, 51, 42, 0.45);
+      transition-delay: 0ms;
+    }
+
+    .skill-box-logo {
+      width: clamp(40px, 3.4vw, 48px);
+      height: clamp(40px, 3.4vw, 48px);
+      flex-shrink: 0;
+      color: var(--ink);
+      transition:
+        color 0.3s ease,
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-box-logo--js {
+      border-radius: 4px;
+    }
+
+    .skill-box:hover .skill-box-logo {
+      color: #F7F1E5;
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .skill-box-name {
       font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
-      font-size: clamp(2.1rem, 4.6vw, 4.25rem);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
+      font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
 
-    .skill-line-cat {
-      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .skill-line.is-active,
-    .skill-line:hover {
-      color: var(--accent);
-      transform: translateX(18px);
-    }
-
-    .skill-line.is-passed {
-      color: var(--ink);
-    }
-
-    @media (max-width: 899px) {
-      .skills-section {
-        min-height: auto;
+    @media (max-width: 960px) {
+      .skills-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
       }
 
-      .skills-sticky {
-        position: static;
-        min-height: auto;
+      .skill-box {
+        grid-column: span 3;
+        min-height: 156px;
+      }
+
+      .skill-box:nth-child(n + 5) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .skills-section {
         padding: 72px 0 80px;
       }
 
-      .skill-line {
-        color: var(--ink);
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
 
-      .skill-line.is-active,
-      .skill-line:hover {
-        transform: translateX(8px);
+      .skill-box,
+      .skill-box:nth-child(n + 5) {
+        grid-column: span 1;
+        min-height: 138px;
+        padding: 20px;
+      }
+
+      .skill-box:last-child {
+        grid-column: 1 / -1;
+        min-height: 120px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skill-box {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
       }
     }
 
@@ -1127,6 +1308,12 @@
       padding-bottom: 14px;
     }
 
+    .cta-section .title-joke,
+    .cta-section .title-joke-pill,
+    .cta-section .title-joke-arrow {
+      color: var(--cta-accent);
+    }
+
     .cta-footer-row {
       position: relative;
       z-index: 2;
@@ -1136,12 +1323,12 @@
       align-items: center;
       gap: 14px 24px;
       padding: 18px 0;
-      border-top: 1.5px solid var(--rule);
+      border-top: 1.5px solid var(--cta-rule);
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
       font-size: clamp(0.8125rem, 1.05vw, 1rem);
       letter-spacing: -0.01em;
-      color: var(--muted);
+      color: var(--cta-muted);
     }
 
     .cta-nav-links {
@@ -1165,19 +1352,29 @@
       padding: 6px 4px;
       margin: -6px -4px;
       font: inherit;
-      color: var(--muted);
+      color: var(--cta-muted);
       text-decoration: none;
       cursor: pointer;
       transition: color 0.35s ease-out;
     }
 
     .cta-text-link:hover,
-    .cta-copy-btn:hover {
+    .cta-text-link:focus-visible,
+    .cta-copy-btn:hover,
+    .cta-copy-btn:focus-visible {
       color: var(--ink);
     }
 
+    .cta-text-link:focus-visible,
+    .cta-copy-btn:focus-visible,
+    .cta-giant-mark:focus-visible {
+      outline: 2px solid var(--cta-accent);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
     .cta-copy-btn.is-copied {
-      color: var(--accent);
+      color: var(--cta-accent);
     }
 
     .cta-giant-mark {
@@ -1192,7 +1389,7 @@
       line-height: 0.8;
       letter-spacing: -0.055em;
       white-space: nowrap;
-      color: var(--accent);
+      color: var(--cta-accent);
       text-decoration: none;
       overflow: hidden;
       pointer-events: none;
@@ -1224,6 +1421,17 @@
       opacity: 0.88;
     }
 
+    @media (max-width: 640px) {
+      .cta-joke-row .title-joke {
+        max-width: 100%;
+      }
+
+      .cta-joke-row .title-joke-pill {
+        white-space: normal;
+        text-align: right;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .cta-giant-mark .mark-ch {
         transform: none !important;
@@ -1238,8 +1446,8 @@
       z-index: 2000;
       display: none;
       place-items: center;
-      background: var(--accent);
-      color: var(--bg);
+      background: var(--pastel-red);
+      color: #F7F1E5;
       pointer-events: none;
       will-change: transform, border-radius;
     }
@@ -1256,7 +1464,7 @@
 
     .page-curtain__word em {
       font-style: normal;
-      color: var(--ink);
+      color: #181211;
     }
   </style>
 </head>
@@ -1385,6 +1593,19 @@
           </svg>
           <span class="nav-label-wrap"><span class="nav-label">About</span></span>
         </a>
+
+        <button class="nav-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-icon-stack" aria-hidden="true">
+            <svg class="nav-icon theme-icon theme-icon--sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="2.8" />
+              <path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1" />
+            </svg>
+            <svg class="nav-icon theme-icon theme-icon--moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7z" />
+            </svg>
+          </span>
+          <span class="nav-label-wrap"><span class="nav-label" id="theme-toggle-label">Dark</span></span>
+        </button>
       </nav>
     </div>
   </header>
@@ -1569,82 +1790,76 @@
     </div>
   </section>
 
-  <!-- Minimalist Scroll-Driven Skills Stack -->
+  <!-- Minimalist Bento Grid of Skill Boxes with Logos -->
   <section class="skills-section" id="skills" aria-label="Skills">
-    <div class="skills-sticky">
-      <div class="skills-inner">
-        <div class="skills-topbar">
-          <div class="section-title-group">
-            <h2 class="section-heading">Skills</h2>
-            <span class="title-joke" aria-hidden="true">
-              <svg class="title-joke-arrow" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M34 11 C24 3, 14 4, 3 10" />
-                <path d="M7 5 L2.5 10.5 L9 12.5" />
-              </svg>
-              <span class="title-joke-pill">yes, I still Google how to center a div.</span>
-            </span>
-          </div>
-
-          <span>07 CORE</span>
+    <div class="skills-inner">
+      <div class="skills-topbar">
+        <div class="section-title-group">
+          <h2 class="section-heading">Skills</h2>
+          <span class="title-joke" aria-hidden="true">
+            <svg class="title-joke-arrow" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M34 11 C24 3, 14 4, 3 10" />
+              <path d="M7 5 L2.5 10.5 L9 12.5" />
+            </svg>
+            <span class="title-joke-pill">yes, I still Google how to center a div.</span>
+          </span>
         </div>
 
-        <div class="skills-stack" id="skills-stack">
-          <div class="skill-line is-active">
-            <div class="skill-line-left">
-              <span class="skill-line-num">01</span>
-              <span class="skill-line-name">Python</span>
-            </div>
-            <span class="skill-line-cat">Language</span>
-          </div>
+        <span>07 CORE</span>
+      </div>
 
-          <div class="skill-line">
-            <div class="skill-line-left">
-              <span class="skill-line-num">02</span>
-              <span class="skill-line-name">HTML</span>
-            </div>
-            <span class="skill-line-cat">Markup</span>
-          </div>
+      <div class="skills-grid" id="skills-grid">
+        <article class="skill-box" style="--reveal-delay: 0ms;">
+          <svg class="skill-box-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85a1.045 1.045 0 1 1 0 2.09 1.045 1.045 0 0 1 0-2.09z"/>
+            <path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85a1.045 1.045 0 1 1 0-2.09 1.045 1.045 0 0 1 0 2.09z"/>
+          </svg>
+          <h3 class="skill-box-name">Python</h3>
+        </article>
 
-          <div class="skill-line">
-            <div class="skill-line-left">
-              <span class="skill-line-num">03</span>
-              <span class="skill-line-name">CSS</span>
-            </div>
-            <span class="skill-line-cat">Styling</span>
-          </div>
+        <article class="skill-box" style="--reveal-delay: 55ms;">
+          <svg class="skill-box-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+          </svg>
+          <h3 class="skill-box-name">HTML</h3>
+        </article>
 
-          <div class="skill-line">
-            <div class="skill-line-left">
-              <span class="skill-line-num">04</span>
-              <span class="skill-line-name">JS</span>
-            </div>
-            <span class="skill-line-cat">Logic</span>
-          </div>
+        <article class="skill-box" style="--reveal-delay: 110ms;">
+          <svg class="skill-box-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+          </svg>
+          <h3 class="skill-box-name">CSS</h3>
+        </article>
 
-          <div class="skill-line">
-            <div class="skill-line-left">
-              <span class="skill-line-num">05</span>
-              <span class="skill-line-name">SQL</span>
-            </div>
-            <span class="skill-line-cat">Database</span>
-          </div>
+        <article class="skill-box" style="--reveal-delay: 165ms;">
+          <svg class="skill-box-logo skill-box-logo--js" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+          </svg>
+          <h3 class="skill-box-name">JS</h3>
+        </article>
 
-          <div class="skill-line">
-            <div class="skill-line-left">
-              <span class="skill-line-num">06</span>
-              <span class="skill-line-name">Git</span>
-            </div>
-            <span class="skill-line-cat">Workflow</span>
-          </div>
+        <article class="skill-box" style="--reveal-delay: 220ms;">
+          <svg class="skill-box-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <ellipse cx="12" cy="5.5" rx="8.5" ry="3.2" />
+            <path d="M3.5 5.5v13c0 1.77 3.81 3.2 8.5 3.2s8.5-1.43 8.5-3.2v-13" />
+            <path d="M3.5 12c0 1.77 3.81 3.2 8.5 3.2s8.5-1.43 8.5-3.2" />
+          </svg>
+          <h3 class="skill-box-name">SQL</h3>
+        </article>
 
-          <div class="skill-line">
-            <div class="skill-line-left">
-              <span class="skill-line-num">07</span>
-              <span class="skill-line-name">GitHub</span>
-            </div>
-            <span class="skill-line-cat">Platform</span>
-          </div>
-        </div>
+        <article class="skill-box" style="--reveal-delay: 275ms;">
+          <svg class="skill-box-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/>
+          </svg>
+          <h3 class="skill-box-name">Git</h3>
+        </article>
+
+        <article class="skill-box" style="--reveal-delay: 330ms;">
+          <svg class="skill-box-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          <h3 class="skill-box-name">GitHub</h3>
+        </article>
       </div>
     </div>
   </section>
@@ -2258,8 +2473,7 @@
       const whisperSections = [
         document.getElementById('about'),
         document.getElementById('works'),
-        document.getElementById('skills'),
-        document.getElementById('contact')
+        document.getElementById('skills')
       ].filter(Boolean);
 
       if (reducedMotion || typeof IntersectionObserver === 'undefined') {
@@ -2280,39 +2494,28 @@
         whisperSections.forEach((sec) => sectionObserver.observe(sec));
       }
 
-      // ── Minimalist Scroll-Driven Skills Sweep ──────────────────────────
       const skillsSection = document.getElementById('skills');
-      const skillLines = Array.from(document.querySelectorAll('.skill-line'));
-
-      if (skillsSection && skillLines.length) {
-        function updateSkillsSweep() {
-          if (window.innerWidth < 900 || reducedMotion) {
-            skillLines.forEach((line) => {
-              line.classList.remove('is-active');
-              line.classList.add('is-passed');
-            });
-            return;
-          }
-          const rect = skillsSection.getBoundingClientRect();
-          const scrollable = Math.max(skillsSection.offsetHeight - window.innerHeight, 1);
-          const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-          const activeIdx = Math.min(
-            skillLines.length - 1,
-            Math.floor(progress * skillLines.length)
+      if (skillsSection) {
+        if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+          skillsSection.classList.add('is-revealed', 'is-settled');
+        } else {
+          const skillsObserver = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                  skillsSection.classList.add('is-revealed');
+                  setTimeout(() => skillsSection.classList.add('is-settled'), 900);
+                  obs.disconnect();
+                }
+              });
+            },
+            { threshold: 0.08 }
           );
-
-          skillLines.forEach((line, i) => {
-            line.classList.toggle('is-active', i === activeIdx);
-            line.classList.toggle('is-passed', i < activeIdx);
-          });
+          skillsObserver.observe(skillsSection);
         }
-
-        window.addEventListener('scroll', updateSkillsSweep, { passive: true });
-        window.addEventListener('resize', updateSkillsSweep, { passive: true });
-        updateSkillsSweep();
       }
 
-      // ── Closing CTA: Live IST Clock, Cursor Pill & Horizontal Blur ─────
+      // ── Closing CTA: Reveal, Live IST Clock, Cursor Pill & Horizontal Blur ──
       const contactSec = document.getElementById('contact');
       const ctaEmailLink = document.getElementById('cta-email-link');
       const ctaChars = Array.from(document.querySelectorAll('.cta-giant-mark .mark-ch'));
@@ -2322,29 +2525,35 @@
         let settleTimer = null;
         let ctaSettled = false;
 
-        const ctaSettleObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                clearTimeout(settleTimer);
-                settleTimer = setTimeout(() => {
-                  ctaSettled = true;
-                  contactSec.classList.add('is-settled');
-                }, 1250);
-              } else {
-                clearTimeout(settleTimer);
-                ctaSettled = false;
-                contactSec.classList.remove('is-settled');
-                ctaChars.forEach((ch) => {
-                  ch.style.transform = '';
-                  ch.style.filter = '';
-                });
-              }
-            });
-          },
-          { threshold: 0.18 }
-        );
-        ctaSettleObserver.observe(contactSec);
+        if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+          contactSec.classList.add('is-reached', 'is-settled');
+          ctaSettled = true;
+        } else {
+          const ctaSettleObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  contactSec.classList.add('is-reached');
+                  clearTimeout(settleTimer);
+                  settleTimer = setTimeout(() => {
+                    ctaSettled = true;
+                    contactSec.classList.add('is-settled');
+                  }, 1250);
+                } else {
+                  contactSec.classList.remove('is-reached', 'is-settled');
+                  clearTimeout(settleTimer);
+                  ctaSettled = false;
+                  ctaChars.forEach((ch) => {
+                    ch.style.transform = '';
+                    ch.style.filter = '';
+                  });
+                }
+              });
+            },
+            { threshold: 0.14 }
+          );
+          ctaSettleObserver.observe(contactSec);
+        }
 
         if (canHover && !reducedMotion && motionBlurDefs) {
           const svgNS = 'http://www.w3.org/2000/svg';
@@ -2468,6 +2677,67 @@
       }
       updateFooterClock();
       setInterval(updateFooterClock, 30000);
+
+      // ── Dark / Light Theme Toggle with Circular View Transition ───────
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+      const themeMeta = document.getElementById('theme-color-meta');
+
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        if (isDark) {
+          html.setAttribute('data-theme', 'dark');
+        } else {
+          html.removeAttribute('data-theme');
+        }
+        try { localStorage.setItem('rfernz:theme', mode); } catch {}
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#181211' : '#F7F1E5');
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        if (themeToggleLabel) {
+          themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+        }
+      }
+
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const nextMode = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          const rect = themeToggleBtn.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+
+          if (!reducedMotion && typeof document.startViewTransition === 'function') {
+            const transition = document.startViewTransition(() => applyTheme(nextMode));
+            transition.ready.then(() => {
+              html.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${endRadius}px at ${x}px ${y}px)`
+                  ]
+                },
+                {
+                  duration: 640,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  pseudoElement: '::view-transition-new(root)'
+                }
+              );
+            }).catch(() => {});
+          } else {
+            html.classList.add('is-theme-switching');
+            applyTheme(nextMode);
+            setTimeout(() => html.classList.remove('is-theme-switching'), 560);
+          }
+        });
+      }
 
       // ── Curved Liquid Curtain Transition to About Page ──────────────────
       const pageCurtain = document.getElementById('page-curtain');

@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>About — Rohit Fenantez (RFernz)</title>
   <meta name="description" content="The story of Rohit Fenantez — life, curiosity, and what inspires me to build.">
-  <meta name="theme-color" content="#F7F1E5">
+  <meta name="theme-color" content="#F7F1E5" id="theme-color-meta">
+  <script>
+    (() => {
+      try {
+        if (localStorage.getItem('rfernz:theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          const m = document.getElementById('theme-color-meta');
+          if (m) m.setAttribute('content', '#181211');
+        }
+      } catch {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600&family=Funnel+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@500;600&family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #F7F1E5;
@@ -21,7 +32,61 @@
       --rule: #DFD3C8;
       --pastel-red: #B8332A;
       --accent: #B8332A;
+      --nav-shell-bg: rgba(247, 241, 229, 0.72);
+      --nav-shell-border: rgba(24, 18, 17, 0.16);
+      --nav-btn-bg: rgba(239, 238, 235, 0.55);
+      --nav-btn-bg-hover: rgba(239, 238, 235, 0.92);
+      --nav-btn-border: rgba(24, 18, 17, 0.28);
+      --deck-bg: #181211;
+      --deck-border: #181211;
+      --deck-shadow: rgba(24, 18, 17, 0.16);
+      --deck-caption: #EAE0D5;
       --margin-x: clamp(24px, 4.444vw, 64px);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #181211;
+      --ink: #F7F1E5;
+      --ghost: #2B211F;
+      --muted: #A99990;
+      --chip-border: #3B2D2A;
+      --rule: #2F2422;
+      --pastel-red: #B8332A;
+      --accent: #DF5D53;
+      --nav-shell-bg: rgba(24, 18, 17, 0.72);
+      --nav-shell-border: rgba(247, 241, 229, 0.14);
+      --nav-btn-bg: rgba(247, 241, 229, 0.06);
+      --nav-btn-bg-hover: rgba(247, 241, 229, 0.16);
+      --nav-btn-border: rgba(247, 241, 229, 0.22);
+      --deck-bg: #241B19;
+      --deck-border: #3D2F2C;
+      --deck-shadow: rgba(0, 0, 0, 0.42);
+      --deck-caption: #F7F1E5;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    html.is-theme-switching body,
+    html.is-theme-switching .main-nav,
+    html.is-theme-switching .nav-btn,
+    html.is-theme-switching .nav-logo,
+    html.is-theme-switching .deck-card,
+    html.is-theme-switching .about-display-title,
+    html.is-theme-switching .story-lead,
+    html.is-theme-switching .story-body,
+    html.is-theme-switching .story-quote {
+      transition:
+        background-color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     * {
@@ -89,8 +154,8 @@
       align-items: center;
       gap: 8px;
       padding: 4px;
-      border: 1px solid rgba(10, 10, 10, 0.16);
-      background: rgba(247, 241, 229, 0.72);
+      border: 1px solid var(--nav-shell-border);
+      background: var(--nav-shell-bg);
       backdrop-filter: blur(10px);
     }
 
@@ -100,8 +165,8 @@
       justify-content: center;
       height: 32px;
       padding: 0 8px;
-      background: rgba(239, 238, 235, 0.55);
-      border: 1px solid rgba(10, 10, 10, 0.28);
+      background: var(--nav-btn-bg);
+      border: 1px solid var(--nav-btn-border);
       border-radius: 0;
       color: var(--ink);
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -159,9 +224,45 @@
     .nav-btn:hover,
     .nav-btn:focus-visible {
       border-color: var(--ink);
-      background: rgba(239, 238, 235, 0.92);
+      background: var(--nav-btn-bg-hover);
       padding: 0 12px;
       outline: none;
+    }
+
+    .theme-icon-stack {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .theme-icon {
+      grid-area: 1 / 1;
+      transition:
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-icon--sun {
+      opacity: 0;
+      transform: rotate(75deg) scale(0.55);
+    }
+
+    .theme-icon--moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="dark"] .theme-icon--sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="dark"] .theme-icon--moon {
+      opacity: 0;
+      transform: rotate(-75deg) scale(0.55);
     }
 
     .nav-btn:hover .nav-label-wrap,
@@ -277,10 +378,10 @@
       inset: 0;
       display: flex;
       flex-direction: column;
-      background: var(--ink);
+      background: var(--deck-bg);
       padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.1vw, 14px) clamp(14px, 1.6vw, 20px);
-      border: 1.5px solid var(--ink);
-      box-shadow: 0 12px 26px rgba(24, 18, 17, 0.16);
+      border: 1.5px solid var(--deck-border);
+      box-shadow: 0 14px 32px var(--deck-shadow);
       transform-origin: center bottom;
       cursor: grab;
       touch-action: none;
@@ -356,7 +457,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ghost);
+      color: var(--deck-caption);
     }
 
     .deck-card-hint {
@@ -465,6 +566,53 @@
       opacity: 1;
     }
 
+    .tc.is-on-dark {
+      --tc-ball: #F7F1E5;
+    }
+
+    html[data-theme="dark"] .tc.is-on-dark {
+      --tc-ball: #181211;
+    }
+
+    .tc-live {
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      background: #F7F1E5;
+      color: #181211;
+      border-radius: 4px;
+      font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(24, 18, 17, 0.16);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    html[data-theme="dark"] .tc.is-on-dark .tc-live {
+      background: #181211;
+      color: #F7F1E5;
+    }
+
+    .tc.is-live .tc-live {
+      opacity: 1;
+    }
+
+    .tc.is-live .tc-ball,
+    .tc.is-live .tc-trail {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
     .tc-trail,
     .tc-ball {
       position: fixed;
@@ -566,8 +714,8 @@
       z-index: 2000;
       display: none;
       place-items: center;
-      background: var(--accent);
-      color: var(--bg);
+      background: var(--pastel-red);
+      color: #F7F1E5;
       pointer-events: none;
       will-change: transform, border-radius;
       transform: translate3d(0, 0, 0);
@@ -635,7 +783,7 @@
 
     .page-curtain__word em {
       font-style: normal;
-      color: var(--ink);
+      color: #181211;
     }
   </style>
 </head>
@@ -704,6 +852,19 @@
           </svg>
           <span class="nav-label-wrap"><span class="nav-label">About</span></span>
         </a>
+
+        <button class="nav-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-icon-stack" aria-hidden="true">
+            <svg class="nav-icon theme-icon theme-icon--sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="2.8" />
+              <path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1" />
+            </svg>
+            <svg class="nav-icon theme-icon theme-icon--moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7z" />
+            </svg>
+          </span>
+          <span class="nav-label-wrap"><span class="nav-label" id="theme-toggle-label">Dark</span></span>
+        </button>
       </nav>
     </div>
   </header>
@@ -818,6 +979,7 @@
         <span class="tc-ball__dot" id="tc-ball-dot"></span>
       </span>
     </span>
+    <span class="tc-live" id="tc-live">↗ Live Website</span>
   </span>
 
   <script>
@@ -1118,6 +1280,7 @@
       const tc = document.getElementById('tc');
       const tcBall = document.getElementById('tc-ball');
       const tcBallDot = document.getElementById('tc-ball-dot');
+      const tcLive = document.getElementById('tc-live');
       const tcTrailDots = Array.from(document.querySelectorAll('.tc-trail__dot'));
 
       if (!reducedMotion && canHover && tc && tcBall && tcBallDot && tcTrailDots.length) {
@@ -1194,6 +1357,67 @@
         }
 
         requestAnimationFrame(tickCursor);
+      }
+
+      // ── Dark / Light Theme Toggle with Circular View Transition ───────
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleLabel = document.getElementById('theme-toggle-label');
+      const themeMeta = document.getElementById('theme-color-meta');
+
+      function applyTheme(mode) {
+        const isDark = mode === 'dark';
+        if (isDark) {
+          html.setAttribute('data-theme', 'dark');
+        } else {
+          html.removeAttribute('data-theme');
+        }
+        try { localStorage.setItem('rfernz:theme', mode); } catch {}
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#181211' : '#F7F1E5');
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        if (themeToggleLabel) {
+          themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+        }
+      }
+
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const nextMode = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          const rect = themeToggleBtn.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+
+          if (!reducedMotion && typeof document.startViewTransition === 'function') {
+            const transition = document.startViewTransition(() => applyTheme(nextMode));
+            transition.ready.then(() => {
+              html.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${endRadius}px at ${x}px ${y}px)`
+                  ]
+                },
+                {
+                  duration: 640,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  pseudoElement: '::view-transition-new(root)'
+                }
+              );
+            }).catch(() => {});
+          } else {
+            html.classList.add('is-theme-switching');
+            applyTheme(nextMode);
+            setTimeout(() => html.classList.remove('is-theme-switching'), 560);
+          }
+        });
       }
 
       // ── Red Liquid Curtain Transition Back to Home / Works ──────────────
