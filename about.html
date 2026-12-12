@@ -723,13 +723,55 @@
 
       .photo-deck,
       .portrait-note {
-        max-width: 380px;
+        max-width: clamp(240px, 44vw, 310px);
         margin-left: auto;
         margin-right: auto;
       }
 
       .title-joke-pill {
         white-space: normal;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .main-header-inner {
+        padding: 18px 20px;
+      }
+
+      .nav-logo svg {
+        height: 28px;
+      }
+
+      .about-hero {
+        padding: 82px 20px 44px;
+      }
+
+      .about-hero-grid {
+        gap: 22px;
+      }
+
+      .photo-deck,
+      .portrait-note {
+        max-width: clamp(205px, 56vw, 248px);
+      }
+
+      .photo-deck {
+        padding-right: 34px;
+        padding-bottom: 14px;
+      }
+
+      .deck-card {
+        padding: 8px 8px 12px;
+      }
+
+      .deck-card-caption {
+        padding-top: 7px;
+        font-size: 0.62rem;
+        gap: 6px;
+      }
+
+      .portrait-note .title-joke-pill {
+        font-size: 0.98rem;
       }
     }
 
