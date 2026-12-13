@@ -268,6 +268,20 @@
       white-space: nowrap;
       user-select: none;
       pointer-events: none;
+      filter: blur(0px);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        filter 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: filter, opacity, transform;
+    }
+
+    .nav-tagline.is-scrolled-blur {
+      filter: blur(8px);
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
     }
 
     .main-nav {
@@ -685,9 +699,15 @@
       .hg-1 .char,
       .hero-portrait-wrap,
       .hero-meta-bar,
-      .hero-btn {
+      .hero-btn,
+      .nav-tagline {
         transition: none !important;
         animation: none !important;
+      }
+
+      .nav-tagline.is-scrolled-blur {
+        filter: none;
+        transform: none;
       }
 
       .hero-meta-bar {
@@ -3186,6 +3206,27 @@
         window.addEventListener('scroll', updateAboutWave, { passive: true });
         window.addEventListener('resize', updateAboutWave, { passive: true });
         updateAboutWave();
+      }
+
+      // ── Blur Centered Nav Tagline After Hero ────────────────────────────
+      const navTagline = document.querySelector('.nav-tagline');
+      if (navTagline && heroEl) {
+        const updateNavTaglineBlur = () => {
+          const heroRect = heroEl.getBoundingClientRect();
+          const pastHero = heroRect.bottom <= (window.innerHeight || 900) * 0.35;
+          navTagline.classList.toggle('is-scrolled-blur', pastHero);
+        };
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          const heroTaglineObserver = new IntersectionObserver(
+            () => updateNavTaglineBlur(),
+            { threshold: [0, 0.35, 0.5] }
+          );
+          heroTaglineObserver.observe(heroEl);
+        }
+        window.addEventListener('scroll', updateNavTaglineBlur, { passive: true });
+        window.addEventListener('resize', updateNavTaglineBlur, { passive: true });
+        updateNavTaglineBlur();
       }
 
       // ── Custom Black Dot + 6-Dot Trail Cursor ──────────────────────────
