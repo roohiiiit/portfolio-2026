@@ -2258,14 +2258,6 @@
       <p class="nav-tagline">AI/ML @ LPU · Founder, Kochi.Code</p>
 
       <nav class="main-nav" aria-label="Primary">
-        <button class="nav-btn" id="replay-btn" type="button" aria-label="Replay intro">
-          <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
-            <path d="M3 8V3h10v10H3v-2" />
-            <path d="M5.5 5.5L3 3l2.5-2.5" />
-          </svg>
-          <span class="nav-label-wrap"><span class="nav-label">Replay</span></span>
-        </button>
-
         <a class="nav-btn" href="#works" aria-label="Works">
           <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
             <rect x="2" y="2" width="4.5" height="4.5" />
@@ -2765,7 +2757,6 @@
       const portraitImg = portraitWrap.querySelector('.hero-portrait');
       const portraitBlurNode = document.getElementById('portrait-blur-node');
       const motionBlurDefs = document.getElementById('motion-blur-defs');
-      const replayBtn = document.getElementById('replay-btn');
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -2991,7 +2982,6 @@
         }
 
         loader.addEventListener('click', playIntro);
-        replayBtn.addEventListener('click', playIntro);
 
         if (window.__rfernzHomeEnter) {
           const enterCurtain = document.getElementById('page-curtain');
