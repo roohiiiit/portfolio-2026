@@ -2853,16 +2853,6 @@
         document.dispatchEvent(new CustomEvent('signature:done', { bubbles: true }));
       }
 
-      // Clicking the RFernz signature reloads the page for the full intro
-      const navLogoLink = document.querySelector('.nav-logo');
-      if (navLogoLink) {
-        navLogoLink.addEventListener('click', (e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          window.location.href = 'index.html';
-        });
-      }
-
       if (reducedMotion) {
         maskPaths.forEach((p) => {
           p.style.strokeDasharray = 'none';
