@@ -86,7 +86,7 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <style>
+  <style id="page-styles">
     :root {
       --bg: #F7F1E5;
       --ink: #181211;
@@ -230,7 +230,7 @@
       font-weight: 500;
       font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
       line-height: 1;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.01em;
       color: var(--cta-muted);
       white-space: nowrap;
       user-select: none;
@@ -244,6 +244,7 @@
       gap: 8px;
       padding: 4px;
       border: 1px solid var(--nav-shell-border);
+      border-radius: 8px;
       background: var(--nav-shell-bg);
       backdrop-filter: blur(10px);
     }
@@ -256,14 +257,13 @@
       padding: 0 8px;
       background: var(--nav-btn-bg);
       border: 1px solid var(--nav-btn-border);
-      border-radius: 0;
+      border-radius: 4px;
       color: var(--ink);
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
       font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
       line-height: 1;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       cursor: pointer;
       text-decoration: none;
       transition:
@@ -419,10 +419,9 @@
       align-self: flex-start;
       gap: 6px;
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 600;
-      font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 500;
+      font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
+      letter-spacing: 0.01em;
       color: var(--accent);
       text-decoration: none;
       border-bottom: 1.5px solid transparent;
@@ -440,15 +439,15 @@
     .post-meta-eyebrow {
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
-      font-size: clamp(0.6875rem, 0.82vw, 0.75rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
 
     .about-display-title {
       font-family: "Funnel Display", "Archivo", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 700;
+      font-weight: 600;
       font-size: clamp(1.85rem, min(3.3vw, 4.8vh), 3.1rem);
       line-height: 1.03;
       letter-spacing: -0.035em;
@@ -480,11 +479,11 @@
       align-items: center;
       padding: 5px 10px;
       border: 1px solid var(--chip-border);
+      border-radius: 4px;
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
-      font-size: clamp(0.6875rem, 0.78vw, 0.75rem);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.01em;
       color: var(--muted);
     }
 
@@ -504,21 +503,20 @@
       padding: 0 14px;
       background: var(--nav-btn-bg);
       border: 1px solid var(--nav-btn-border);
+      border-radius: 4px;
       color: var(--ink);
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
-      font-weight: 600;
-      font-size: clamp(0.6875rem, 0.8vw, 0.75rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 0.8125rem;
+      letter-spacing: 0.01em;
       text-decoration: none;
-      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .post-btn:hover,
     .post-btn:focus-visible {
       border-color: var(--ink);
       background: var(--nav-btn-bg-hover);
-      transform: translateY(-1px);
       outline: none;
     }
 
@@ -533,7 +531,6 @@
       background: var(--ink);
       border-color: var(--ink);
       color: var(--bg);
-      transform: translateY(-1px);
       outline: none;
     }
 
@@ -570,9 +567,9 @@
     .post-section-index {
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 500;
-      font-size: clamp(0.6875rem, 0.78vw, 0.75rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
 
@@ -869,7 +866,7 @@
       } catch {}
     })();
   </script>
-
+  <div id="page-root">
   <!-- Top Navbar (Matches Home & About) -->
   <header class="main-header" id="main-header">
     <div class="main-header-inner">
@@ -943,7 +940,7 @@
         <div class="story-column">
           <a class="back-link" href="../index.html#works" data-cursor-label="← Works">← back to works</a>
 
-          <p class="post-meta-eyebrow">OCT 2026 · PROJECT POLARIS: EARTH INFORMATION JUKEBOX</p>
+          <p class="post-meta-eyebrow">Oct 2026 · Project POLARIS: Earth Information Jukebox</p>
 
           <h1 class="about-display-title">
             I taught a tiny model to turn <em>NASA data</em> into music
@@ -973,7 +970,7 @@
       <div class="post-article-inner">
         <section class="post-section is-reached" id="the-idea">
           <div class="post-section-head">
-            <span class="post-section-index">01</span>
+            <span class="post-section-index">1</span>
             <h2 class="post-section-title">the idea</h2>
             <span class="title-joke" aria-hidden="true">
               <span class="title-joke-pill">step one: overthink a wild prompt.</span>
@@ -988,7 +985,7 @@
 
         <section class="post-section is-reached" id="the-build">
           <div class="post-section-head">
-            <span class="post-section-index">02</span>
+            <span class="post-section-index">2</span>
             <h2 class="post-section-title">the build</h2>
             <span class="title-joke" aria-hidden="true">
               <span class="title-joke-pill">900 examples and a lot of colab tabs.</span>
@@ -1006,7 +1003,7 @@
 
         <section class="post-section is-reached" id="what-broke">
           <div class="post-section-head">
-            <span class="post-section-index">03</span>
+            <span class="post-section-index">3</span>
             <h2 class="post-section-title">what broke</h2>
             <span class="title-joke" aria-hidden="true">
               <span class="title-joke-pill">spoiler: nothing works on the first run.</span>
@@ -1024,7 +1021,7 @@
 
         <section class="post-section is-reached" id="the-result">
           <div class="post-section-head">
-            <span class="post-section-index">04</span>
+            <span class="post-section-index">4</span>
             <h2 class="post-section-title">the result</h2>
             <span class="title-joke" aria-hidden="true">
               <span class="title-joke-pill">telemetry goes in, sound comes out.</span>
@@ -1044,7 +1041,7 @@
 
         <section class="post-section is-reached" id="what-id-do-differently">
           <div class="post-section-head">
-            <span class="post-section-index">05</span>
+            <span class="post-section-index">5</span>
             <h2 class="post-section-title">what I'd do differently</h2>
             <span class="title-joke" aria-hidden="true">
               <span class="title-joke-pill">note to future me.</span>
@@ -1084,10 +1081,12 @@
     </span>
     <span class="tc-live" id="tc-live">↗ Live Website</span>
   </span>
+  </div>
 
-  <script>
+  <script data-page-script>
     (() => {
-      const html = document.documentElement;
+      window.__rfernzMountPage = (signal) => {
+        const html = document.documentElement;
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -1124,15 +1123,18 @@
             visible = true;
             tc.classList.add('is-visible');
           }
-        }, { passive: true });
+        }, { passive: true, signal });
 
         document.addEventListener('pointerleave', () => {
           visible = false;
           tc.classList.remove('is-visible');
-        }, { passive: true });
+        }, { passive: true, signal });
 
-        window.addEventListener('pointerdown', () => tc.classList.add('is-down'), { passive: true });
-        window.addEventListener('pointerup', () => tc.classList.remove('is-down'), { passive: true });
+        window.addEventListener('pointerdown', () => tc.classList.add('is-down'), { passive: true, signal });
+        window.addEventListener('pointerup', () => tc.classList.remove('is-down'), { passive: true, signal });
+        window.addEventListener('scroll', () => {
+          if (tc.classList.contains('is-live')) tc.classList.remove('is-live');
+        }, { passive: true, signal });
 
         if (tcLive) {
           document.querySelectorAll('[data-cursor-label]').forEach((el) => {
@@ -1148,6 +1150,7 @@
         }
 
         function tickCursor() {
+          if (signal && signal.aborted) return;
           if (visible) {
             const dx = targetX - ballX;
             const dy = targetY - ballY;
@@ -1248,56 +1251,24 @@
         });
       }
 
-      // ── Red Liquid Curtain Transition Back to Home / Works / About ─────
+      // ── Keep curtain cleared on bfcache restores ───────────────────────
       const exitCurtain = document.getElementById('page-curtain');
-      const exitCurtainWord = document.getElementById('page-curtain-word');
-      let isLeaving = false;
-
       window.addEventListener('pageshow', (e) => {
         if (e.persisted && exitCurtain) {
-          isLeaving = false;
           exitCurtain.classList.remove('is-entering', 'is-leaving', 'is-exiting', 'is-covering');
           exitCurtain.style.pointerEvents = 'none';
         }
-      });
+      }, { signal });
+      };
 
-      if (exitCurtain && !reducedMotion) {
-        document.querySelectorAll('a[href^="../index.html"], a[href="../about.html"]').forEach((link) => {
-          link.addEventListener('click', (e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            e.preventDefault();
-            if (isLeaving) return;
-            isLeaving = true;
-
-            const href = link.getAttribute('href') || '../index.html';
-            const isAbout = href.includes('about.html');
-            const label = isAbout ? 'About' : (href.includes('#works') ? 'Works' : 'Home');
-            try {
-              sessionStorage.setItem(isAbout ? 'rfernz:about-enter' : 'rfernz:home-enter', isAbout ? '1' : label);
-            } catch {}
-
-            if (exitCurtainWord) {
-              exitCurtainWord.innerHTML = `${label}<em>.</em>`;
-            }
-
-            exitCurtain.classList.remove('is-entering', 'is-leaving');
-            exitCurtain.style.pointerEvents = 'auto';
-            exitCurtain.classList.add('is-exiting');
-
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                exitCurtain.classList.add('is-covering');
-              });
-            });
-
-            setTimeout(() => {
-              window.location.href = href;
-            }, 560);
-          });
-        });
+      if (!window.__rfernzManualMount) {
+        if (!window.__rfernzPageAbort || window.__rfernzPageAbort.signal.aborted) {
+          window.__rfernzPageAbort = new AbortController();
+        }
+        window.__rfernzMountPage(window.__rfernzPageAbort.signal);
       }
     })();
   </script>
-  <script src="../ambient-audio.js" defer></script>
+  <script src="../ambient-audio.js?v=5" defer></script>
 </body>
 </html>
